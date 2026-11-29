@@ -19,9 +19,9 @@
 <meta name="twitter:description" content="Risk menejment va Matematik strategiya kurslari. Bepul asboblar.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"KSKUZB","alternateName":["KSK UZB","kskuzb"],"url":"https://kskuzb.github.io/KSKUZB/","inLanguage":["uz","ru","en"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"KSKUZB","url":"https://kskuzb.github.io/KSKUZB/","sameAs":["https://instagram.com/kskuzb"]}</script>
-<meta name="theme-color" content="#EEF1F5">
+<meta name="theme-color" content="#0A0A0B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%A9%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@500&display=swap">
 <style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}.tvbox { height: clamp(420px, 72vh, 760px); width: 100%; }
 .simpromo { display: flex; gap: 14px; align-items: center; justify-content: space-between; padding: 16px 18px; margin-top: 20px; color: inherit; text-decoration: none; }
 .simpromo p { margin-top: 4px; max-width: 52ch; }
@@ -30,32 +30,29 @@
 /* Layout: sticky top bar (language + light/dark), hero with a live position-size calculator, two course cards, payment steps, FAQ.
    Views (home, auth, pay-<course>, learn, learn-<course>, admin) switch on the URL hash. */
 :root {
-  --bg: #EEF1F5;
-  --surface: #FFFFFF;
-  --surface-2: #E4E9F0;
-  --fg: #0F1A2B;
-  --muted: #566277;
-  --line: #D3DAE4;
-  --accent: #2347C5;
-  --accent-fg: #FFFFFF;
-  --good: #1B7F4C;
-  --warn: #B46A00;
-  --bad: #C73A2E;
-  --font-display: "Unbounded", "Onest", system-ui, sans-serif;
+  color-scheme: dark;
+  --bg: #0A0A0B;
+  --surface: #151412;
+  --surface-2: #1E1C18;
+  --fg: #F3ECDD;
+  --muted: #A59D8C;
+  --line: #2F2A1F;
+  --accent: #D9B45B;
+  --accent-fg: #1A1406;
+  --gold-1: #F0D58E;
+  --gold-2: #C79A38;
+  --good: #5FCB93;
+  --warn: #E3A53B;
+  --bad: #F0705F;
+  --font-display: "Cormorant Garamond", "Times New Roman", Georgia, serif;
   --font-body: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0B1019; --surface: #141B28; --surface-2: #1D2636; --fg: #E7ECF4; --muted: #94A1B6;
-    --line: #26314A; --accent: #7F9DFF; --accent-fg: #0B1019; --good: #4CC38A; --warn: #E3A53B; --bad: #F0705F;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0B1019; --surface: #141B28; --surface-2: #1D2636; --fg: #E7ECF4; --muted: #94A1B6;
-  --line: #26314A; --accent: #7F9DFF; --accent-fg: #0B1019; --good: #4CC38A; --warn: #E3A53B; --bad: #F0705F;
-  color-scheme: dark;
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F6F1E7; --surface: #FFFCF5; --surface-2: #EFE7D6; --fg: #1B1710; --muted: #6A624F;
+  --line: #DCCFB3; --accent: #8A6210; --accent-fg: #1A1406; --gold-1: #E3BE68; --gold-2: #B8862A;
+  --good: #1B7F4C; --warn: #A85F00; --bad: #C73A2E;
 }
 * { box-sizing: border-box; }
 body {
@@ -256,6 +253,72 @@ footer .row { justify-content: space-between; }
 }
 @media (max-width: 420px) { .grid2 { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ===== Premium: qora + oltin ===== */
+::selection { background: color-mix(in srgb, var(--accent) 38%, transparent); }
+body { background: radial-gradient(120% 55% at 50% -8%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 62%), var(--bg); background-repeat: no-repeat; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: 0; }
+h1 { font-size: clamp(2.2rem, 8vw, 3.7rem); line-height: 1.04; }
+h2 { font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.1; }
+h3 { font-size: 1.45rem; line-height: 1.15; }
+.bar::before { background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); }
+.logo { font-family: var(--font-display); font-weight: 700; font-size: 1.28rem; letter-spacing: 0.16em; }
+.eyebrow { font-family: var(--font-body); font-weight: 600; font-size: 0.7rem; letter-spacing: 0.24em; color: var(--accent); }
+.tbtn { border-radius: 999px; min-width: 38px; min-height: 38px; background: color-mix(in srgb, var(--surface) 80%, transparent); border-color: color-mix(in srgb, var(--accent) 32%, transparent); color: var(--fg); }
+.tbtn:hover { border-color: var(--accent); }
+.lang { border-radius: 999px; padding: 3px; gap: 2px; background: color-mix(in srgb, var(--surface) 80%, transparent); border-color: color-mix(in srgb, var(--accent) 32%, transparent); }
+.lang button { border-radius: 999px; background: transparent; font-family: var(--font-body); font-weight: 600; letter-spacing: 0.08em; min-height: 30px; min-width: 38px; }
+.lang button[aria-pressed="true"] { background: linear-gradient(135deg, var(--gold-1), var(--gold-2)); color: #1A1406; }
+.btn { border-radius: 999px; border: 1px solid transparent; background: linear-gradient(135deg, var(--gold-1), var(--gold-2)); color: #1A1406; font-weight: 700; letter-spacing: 0.02em; min-height: 48px; padding: 12px 26px; box-shadow: 0 10px 28px -12px color-mix(in srgb, var(--gold-2) 80%, transparent), inset 0 1px 0 rgba(255,255,255,.35); }
+.btn:hover { filter: brightness(1.06); }
+.btn.ghost { background: transparent; color: var(--fg); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); box-shadow: none; }
+.btn.ghost:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.btn.sm { min-height: 36px; padding: 6px 16px; }
+.card, .step, details, .gl, .ccard { border-radius: 22px; border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent); background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 94%, transparent), color-mix(in srgb, var(--bg) 70%, var(--surface))); box-shadow: 0 22px 54px -28px rgba(0,0,0,.85), inset 0 1px 0 color-mix(in srgb, var(--accent) 16%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; }
+details { border-radius: 16px; padding: 14px 18px; }
+.ccard { position: relative; overflow: hidden; padding: 28px; }
+.ccard::before { content: ""; position: absolute; left: 12%; right: 12%; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--gold-1), transparent); opacity: .9; }
+.ccard details, .ccard .lessons li { background: color-mix(in srgb, var(--bg) 55%, transparent); border-color: color-mix(in srgb, var(--accent) 18%, transparent); box-shadow: none; }
+.ccard .btn.ghost { background: transparent; }
+.amt { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.3rem, 9vw, 3.1rem); line-height: 1; background: linear-gradient(180deg, var(--gold-1), var(--gold-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cdown { font-family: var(--font-display); font-weight: 600; font-variant-numeric: lining-nums tabular-nums; color: var(--accent); }
+.num { font-family: var(--font-body); font-variant-numeric: lining-nums tabular-nums; font-weight: 600; }
+.pill { font-family: var(--font-body); font-weight: 600; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+.pill.acc { color: var(--accent); border-color: var(--accent); }
+.field input, .field select, .field textarea { background: color-mix(in srgb, var(--bg) 70%, var(--surface)); border-radius: 12px; border-color: color-mix(in srgb, var(--accent) 22%, var(--line)); }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+.field label { font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
+.cardno { background: color-mix(in srgb, var(--bg) 60%, var(--surface)); border: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 14px; }
+.notice { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); border-left: 3px solid var(--accent); border-radius: 12px; }
+.out { border-top-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+.meter { background: color-mix(in srgb, var(--accent) 14%, var(--surface-2)); }
+.meter u { background: var(--accent); opacity: .9; }
+.blobs i:nth-child(1) { background: var(--gold-2); opacity: .16; }
+.blobs i:nth-child(2) { background: #6b4a12; opacity: .14; }
+.blobs i:nth-child(3) { display: none; }
+section.block { border-top-color: color-mix(in srgb, var(--accent) 20%, transparent); }
+.tbl th, .tbl td { border-bottom-color: color-mix(in srgb, var(--accent) 16%, transparent); }
+.tbl th { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; }
+.llist button { border-radius: 14px; border-color: color-mix(in srgb, var(--accent) 20%, transparent); }
+.llist button[aria-current="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.lessons li { border-radius: 14px; }
+.player { background: #0A0A0B; border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); border-radius: 20px; }
+footer { border-top-color: color-mix(in srgb, var(--accent) 22%, transparent); }
+footer .risk { border-left-color: var(--accent); }
+.author { font-family: var(--font-body); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.68rem; border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+.soc a { border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+.av { border-color: var(--accent); }
+.drw-p { background: var(--bg); border-right: 1px solid color-mix(in srgb, var(--accent) 28%, transparent); background-image: radial-gradient(90% 40% at 0% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%); }
+.drw-p a:hover, .drw-p button.dl:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.drw-sep { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.drw-top .logo { background: none; }
+.homehead h1 { text-wrap: balance; }
+@media (max-width: 480px) {
+  .logo { font-size: 1.08rem; letter-spacing: 0.1em; gap: 6px; }
+  .logo .hat { font-size: 1.1rem; }
+  .lang button { min-width: 32px; padding: 4px 6px; font-size: 0.72rem; letter-spacing: 0.04em; }
+  .bar .wrap { gap: 6px; }
+}
 </style>
 </head>
 <body>
@@ -612,7 +675,7 @@ const course = id => COURSES.find(c => c.id === id);
 const kk = (n, id) => (id === "risk" ? n : n + "-" + id);
 const dur = (id, i) => meta(id, i).dur || course(id).dur[i];
 const money = n => (lang === "en" ? n.toLocaleString("en-US") + " UZS" : n.toLocaleString("en-US").replace(/,/g, " ") + " " + (lang === "uz" ? "so'm" : "сум"));
-const effTheme = () => theme || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+const effTheme = () => theme === "light" ? "light" : "dark";
 function applyTheme() {
   const r = document.documentElement;
   if (theme === "light" || theme === "dark") r.setAttribute("data-theme", theme); else r.removeAttribute("data-theme");
