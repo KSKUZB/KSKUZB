@@ -313,6 +313,50 @@ footer .risk { border-left-color: var(--accent); }
 .drw-sep { background: color-mix(in srgb, var(--accent) 22%, transparent); }
 .drw-top .logo { background: none; }
 .homehead h1 { text-wrap: balance; }
+
+/* ===== O'yin: Oltin yuqoriga yoki pastga ===== */
+.gh { font-size: 1.5rem; margin-top: 10px; }
+.gstats { padding: 20px 22px; display: grid; gap: 16px; }
+.gtop { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.glvl { font-family: var(--font-display); font-size: 2.1rem; font-weight: 600; line-height: 1; background: linear-gradient(180deg, var(--gold-1), var(--gold-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.gmedal { font-size: 2.1rem; line-height: 1; flex: none; filter: drop-shadow(0 4px 14px color-mix(in srgb, var(--gold-2) 55%, transparent)); }
+.gtiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.gtile { text-align: center; padding: 12px 4px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent); background: color-mix(in srgb, var(--bg) 55%, transparent); min-width: 0; }
+.gv { font-family: var(--font-display); font-weight: 600; font-size: 1.6rem; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; }
+.gk { font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-top: 4px; overflow-wrap: anywhere; }
+.gev { padding: 22px; display: grid; gap: 14px; position: relative; overflow: hidden; }
+.gev.feat::before { content: ""; position: absolute; left: 12%; right: 12%; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--gold-1), transparent); }
+.gq { color: var(--muted); font-size: 0.95rem; }
+.gev .cdown { font-size: clamp(2rem, 9vw, 2.8rem); line-height: 1; }
+.gpick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.gbtn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 84px; border-radius: 20px; cursor: pointer; font-weight: 700; font-size: 1.15rem; letter-spacing: 0.06em; color: var(--fg); background: color-mix(in srgb, var(--bg) 55%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); transition: transform .12s, box-shadow .2s, border-color .2s; }
+.gbtn .ga { font-size: 1.5rem; line-height: 1; }
+.gbtn.up .ga { color: var(--good); } .gbtn.down .ga { color: var(--bad); }
+.gbtn:hover { border-color: var(--accent); }
+.gbtn:active { transform: scale(0.97); }
+.gbtn.on { background: linear-gradient(135deg, var(--gold-1), var(--gold-2)); color: #1A1406; border-color: transparent; box-shadow: 0 12px 30px -12px color-mix(in srgb, var(--gold-2) 85%, transparent); }
+.gbtn.on .ga { color: #1A1406; }
+.gbtn[disabled] { opacity: .6; cursor: wait; }
+.gsplit { display: grid; gap: 6px; }
+.split { height: 10px; border-radius: 99px; overflow: hidden; background: var(--bad); }
+.split b { display: block; height: 100%; background: var(--good); transition: width .3s; }
+.res-up { color: var(--good); } .res-down { color: var(--bad); }
+.pill.bad { color: var(--bad); border-color: var(--bad); }
+.gempty, .gprize { padding: 20px 22px; display: flex; gap: 16px; align-items: center; }
+.gempty p, .gprize p { color: var(--muted); }
+.gwait { padding: 14px 18px; }
+.ghist { padding: 12px 0; border-bottom: 1px solid color-mix(in srgb, var(--accent) 16%, transparent); }
+.ghist:last-child { border-bottom: 0; }
+.podium { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 8px; align-items: end; }
+.pod { text-align: center; padding: 14px 6px; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); background: color-mix(in srgb, var(--bg) 55%, transparent); min-width: 0; }
+.pod.p1 { order: 2; padding-block: 22px; border-color: var(--accent); background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 14%, transparent), color-mix(in srgb, var(--bg) 55%, transparent)); }
+.pod.p2 { order: 1; } .pod.p3 { order: 3; }
+.pod.me, .lrow.me { box-shadow: 0 0 0 2px var(--accent); }
+.pm { font-size: 1.7rem; line-height: 1; }
+.pn { font-weight: 600; font-size: 0.9rem; margin-top: 6px; overflow-wrap: anywhere; }
+.ps { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
+.lrow { padding: 8px 10px; border-radius: 12px; }
+@media (max-width: 420px) { .gtiles { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px) {
   .logo { font-size: 1.08rem; letter-spacing: 0.1em; gap: 6px; }
   .logo .hat { font-size: 1.1rem; }
@@ -1463,21 +1507,24 @@ function bindSim() {
 
 /* ---------- prediction game: gold up or down after NFP / CPI / FOMC ---------- */
 const GT = {
-  uz: { ey: "Bepul o'yin", t: "Oltin yuqoriga yoki pastga?", sub: "NFP, CPI va FOMC chiqishidan oldin bashorat qiling. To'g'ri javoblar reytingi har hafta yangilanadi.",
+  uz: { lvl_t: "Daraja", lvls: ["Boshlovchi", "Tahlilchi", "Ekspert", "Usta"], best: "Eng uzun seriya", next_lvl: "Keyingi darajagacha yana {n} ta to'g'ri bashorat", max_lvl: "Eng yuqori daraja. Tabriklaymiz!", soon_close: "Tez orada yopiladi", share: "Ulashish", share_t: "Men bashorat qildim: {t} dan keyin oltin {p} bo'ladi. Siz nima deysiz?", me: "Siz", prize_t: "Oylik sovg'a", pick_h: "Chiqishdan 1 soat keyin oltin qayerda bo'ladi?", ch_h: "Yangilik chiqquncha tanlovni o'zgartirish mumkin.", crowd_t: "Boshqalar tanlovi",
+  ey: "Bepul o'yin", t: "Oltin yuqoriga yoki pastga?", sub: "NFP, CPI va FOMC chiqishidan oldin bashorat qiling. To'g'ri javoblar reytingi har hafta yangilanadi.",
     rules_t: "Qoidalar", rules: ["Yangilik chiqishidan oldin tanlang: u chiqqach 1 soat ichida oltin (XAUUSD) narxi yuqoriga (BUY) yoki pastga (SELL) ketadimi (chiqish paytidagi narxga nisbatan).", "Yangilik chiqquncha tanlovingizni o'zgartirishingiz mumkin, keyin bashorat yopiladi.", "Natijani grafikka qarab admin belgilaydi, reytingga shundan keyin qo'shiladi.", "Bu o'yin bepul va unda pul tikilmaydi. Natija moliyaviy maslahat emas."],
     up: "BUY", down: "SELL", next_t: "Kutilayotgan yangiliklar", wait_t: "Natija kutilmoqda", hist_t: "Oxirgi natijalar", none: "Hozircha rejalashtirilgan yangilik yo'q. Tez orada qo'shiladi.",
     you: "Sizning tanlovingiz", crowd: "Boshqalar", login: "Bashorat qilish uchun ro'yxatdan o'ting (bepul).", mine_t: "Mening natijam", ok: "To'g'ri", acc: "Aniqlik", streak: "Ketma-ket",
     lb_t: "Reyting", lb_month: "Shu oy", lb_all: "Hammasi", lb_empty: "Reyting birinchi natijadan keyin paydo bo'ladi.", prize: "Oy yakunida eng ko'p to'g'ri bashorat qilgan o'quvchi sovg'a oladi. Sovg'ani kanalda e'lon qilamiz. Reytingda ism qisqartirilgan ko'rinadi.",
     pending: "Kutilmoqda", loading: "Yuklanmoqda…", err: "Yuklab bo'lmadi. Qayta urinib ko'ring.", closed: "Bashorat yopilgan.", save_err: "Saqlab bo'lmadi. Qayta urinib ko'ring.",
     adm_t: "Admin: voqealar", adm_kind: "Turi", adm_title: "Nomi (masalan, NFP · 4 dekabr)", adm_when: "Chiqish vaqti", adm_add: "Qo'shish", adm_imp: "Kalendardan hammasini qo'shish", adm_res: "Natija:", adm_del: "O'chirish", adm_bad: "Nom va vaqtni to'ldiring.", up_r: "BUY (yuqoriga bo'ldi)", down_r: "SELL (pastga bo'ldi)", promo: "Oltin chiqishdan keyin yuqoriga ketadimi yoki pastgami? Bashorat qiling." },
-  ru: { ey: "Бесплатная игра", t: "Золото вверх или вниз?", sub: "Делайте прогноз перед выходом NFP, CPI и FOMC. Рейтинг верных ответов обновляется каждую неделю.",
+  ru: { lvl_t: "Уровень", lvls: ["Новичок", "Аналитик", "Эксперт", "Мастер"], best: "Лучшая серия", next_lvl: "До следующего уровня ещё {n} верных прогнозов", max_lvl: "Максимальный уровень. Поздравляем!", soon_close: "Скоро закроется", share: "Поделиться", share_t: "Мой прогноз: после {t} золото пойдёт {p}. А ваш?", me: "Вы", prize_t: "Приз месяца", pick_h: "Где будет золото через 1 час после выхода?", ch_h: "Выбор можно менять до выхода новости.", crowd_t: "Выбор остальных",
+  ey: "Бесплатная игра", t: "Золото вверх или вниз?", sub: "Делайте прогноз перед выходом NFP, CPI и FOMC. Рейтинг верных ответов обновляется каждую неделю.",
     rules_t: "Правила", rules: ["Выберите до выхода новости: пойдёт ли золото (XAUUSD) через 1 час после выхода вверх (BUY) или вниз (SELL) относительно цены в момент выхода.", "Выбор можно менять до выхода новости, потом приём закрывается.", "Результат по графику отмечает админ, после этого он попадает в рейтинг.", "Игра бесплатная, ставок на деньги нет. Результат не является финансовой рекомендацией."],
     up: "BUY", down: "SELL", next_t: "Ближайшие новости", wait_t: "Ждём результат", hist_t: "Последние результаты", none: "Пока нет запланированных новостей. Скоро добавим.",
     you: "Ваш выбор", crowd: "Остальные", login: "Зарегистрируйтесь, чтобы делать прогнозы (бесплатно).", mine_t: "Мой результат", ok: "Верно", acc: "Точность", streak: "Подряд",
     lb_t: "Рейтинг", lb_month: "Этот месяц", lb_all: "Всё время", lb_empty: "Рейтинг появится после первого результата.", prize: "В конце месяца ученик с наибольшим числом верных прогнозов получает подарок. Объявим в канале. В рейтинге имя сокращено.",
     pending: "Ожидается", loading: "Загрузка…", err: "Не удалось загрузить. Попробуйте ещё раз.", closed: "Приём закрыт.", save_err: "Не удалось сохранить. Попробуйте ещё раз.",
     adm_t: "Админ: события", adm_kind: "Тип", adm_title: "Название (например, NFP · 4 декабря)", adm_when: "Время выхода", adm_add: "Добавить", adm_imp: "Добавить все из календаря", adm_res: "Результат:", adm_del: "Удалить", adm_bad: "Заполните название и время.", up_r: "BUY (вверх)", down_r: "SELL (вниз)", promo: "Золото пойдёт вверх или вниз после выхода новости? Сделайте прогноз." },
-  en: { ey: "Free game", t: "Gold up or down?", sub: "Predict before NFP, CPI and FOMC are released. The leaderboard of correct calls updates every week.",
+  en: { lvl_t: "Level", lvls: ["Rookie", "Analyst", "Expert", "Master"], best: "Best streak", next_lvl: "{n} more correct calls to the next level", max_lvl: "Top level reached. Congratulations!", soon_close: "Closing soon", share: "Share", share_t: "My call: after {t} gold goes {p}. What is yours?", me: "You", prize_t: "Monthly prize", pick_h: "Where will gold be 1 hour after the release?", ch_h: "You can change your pick until the release.", crowd_t: "Everyone else",
+  ey: "Free game", t: "Gold up or down?", sub: "Predict before NFP, CPI and FOMC are released. The leaderboard of correct calls updates every week.",
     rules_t: "Rules", rules: ["Pick before the release: will gold (XAUUSD) be higher (BUY) or lower (SELL) 1 hour after it, compared with the price at release time?", "You can change your pick until the release, then predictions close.", "The admin marks the result from the chart; it then counts toward the leaderboard.", "The game is free, no money is staked. Results are not financial advice."],
     up: "BUY", down: "SELL", next_t: "Upcoming events", wait_t: "Awaiting result", hist_t: "Latest results", none: "No events scheduled yet. Coming soon.",
     you: "Your pick", crowd: "Everyone else", login: "Sign up to make predictions (free).", mine_t: "My results", ok: "Correct", acc: "Accuracy", streak: "Streak",
@@ -1509,6 +1556,8 @@ function gameView() {
     '<section class="homehead"><div class="eyebrow">' + tg("ey") + '</div><h1>' + tg("t") + '</h1><p class="sub">' + tg("sub") + '</p></section>' +
     '<div class="newspage" style="padding-bottom:40px" id="g-body"><p class="hint">' + tg("loading") + '</p></div>';
 }
+const LVL_AT = [0, 5, 15, 30], LVL_ICON = ["🌱", "📊", "💎", "👑"];
+const lvlOf = c => (c >= 30 ? 3 : c >= 15 ? 2 : c >= 5 ? 1 : 0);
 function gBody() {
   const now = Date.now(), evs = G.events;
   const open = evs.filter(e => !e.result && gTime(e) > now).sort((a, b) => gTime(a) - gTime(b));
@@ -1516,31 +1565,40 @@ function gBody() {
   const done = evs.filter(e => e.result).sort((a, b) => gTime(b) - gTime(a));
   const pill = k => '<span class="pill ' + (k === "NFP" ? "acc" : k === "CPI" ? "pending" : "ok") + '">' + esc(k) + '</span>';
   const when = e => { const d = fmtEv(new Date(e.starts_at)); return d.date + ", " + d.time; };
-  const mark = (v, r) => (v ? (v === r ? '<span class="pill ok">✓</span>' : '<span class="pill">✗</span>') : '<span class="hint">—</span>');
+  const mark = (v, r) => (v ? (v === r ? '<span class="pill ok">✓</span>' : '<span class="pill bad">✗</span>') : '<span class="hint">—</span>');
   const arrow = v => (v === "up" ? "▲ " + tg("up") : "▼ " + tg("down"));
-  let h = '<details class="gl" style="padding:16px 20px"><summary>' + tg("rules_t") + '</summary><ol class="why" style="margin-top:10px">' + tg("rules").map(x => '<li>' + x + '</li>').join("") + '</ol></details>';
-  if (!S.user) h += '<p class="notice">' + tg("login") + ' <a href="#auth" id="g-login">→</a></p>';
-  h += '<h2 style="font-size:1.2rem">' + tg("next_t") + '</h2>';
-  h += open.length ? open.map(e => {
-    const my = G.mine[e.id], s = G.stats[e.id] || { up: 0, down: 0 }, tot = s.up + s.down, pu = tot ? Math.round(s.up / tot * 100) : 0;
-    return '<div class="gl" style="padding:18px 20px;display:grid;gap:12px"><div class="row">' + pill(e.kind) + '<span class="hint">' + when(e) + '</span></div><h3>' + esc(e.title) + '</h3>' +
-      '<div class="num" data-cd="' + gTime(e) + '">' + cdText(gTime(e) - now) + '</div>' +
-      '<div class="cta">' + ["up", "down"].map(v => '<button class="btn' + (my === v ? '' : ' ghost') + '" data-pick="' + v + '" data-ev="' + e.id + '" aria-pressed="' + (my === v) + '">' + (v === "up" ? "▲ " : "▼ ") + tg(v) + '</button>').join("") + '</div>' +
-      (my ? '<div><div class="meter"><b style="width:' + pu + '%;background:var(--good)"></b></div><p class="hint" style="margin-top:6px">' + tg("crowd") + ': ▲ ' + pu + '% · ▼ ' + (100 - pu) + '% (' + tot + ')</p></div>' : '') + '</div>';
-  }).join("") : '<p class="hint">' + tg("none") + '</p>';
-  if (wait.length) h += '<h2 style="font-size:1.2rem">' + tg("wait_t") + '</h2>' + wait.map(e => '<div class="gl" style="padding:14px 18px"><div class="row"><span>' + pill(e.kind) + ' ' + esc(e.title) + '</span><span class="hint">' + (G.mine[e.id] ? tg("you") + ': ' + arrow(G.mine[e.id]) : tg("pending")) + '</span></div></div>').join("");
+  let h = "";
   if (S.user) {
-    const mine = done.filter(e => G.mine[e.id]), okc = mine.filter(e => G.mine[e.id] === e.result).length;
-    let streak = 0; for (const e of mine) { if (G.mine[e.id] === e.result) streak++; else break; }
-    const stat = (k, v) => '<div><div class="hint">' + tg(k) + '</div><div class="num" style="font-size:1.4rem">' + v + '</div></div>';
-    h += '<div class="gl" style="padding:18px 20px;display:grid;gap:12px"><h3>' + tg("mine_t") + '</h3><div class="grid3">' + stat("ok", okc + " / " + mine.length) + stat("acc", mine.length ? Math.round(okc / mine.length * 100) + "%" : "—") + stat("streak", streak) + '</div></div>';
-  }
-  if (done.length) h += '<h2 style="font-size:1.2rem">' + tg("hist_t") + '</h2><div class="gl" style="padding:6px 18px">' + done.slice(0, 8).map(e => '<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span>' + pill(e.kind) + ' ' + esc(e.title) + '</span><span>' + (e.result === "up" ? "▲" : "▼") + ' ' + mark(G.mine[e.id], e.result) + '</span></div>').join("") + '</div>';
-  const lb = G.lb[G.tab] || [];
-  h += '<h2 style="font-size:1.2rem">' + tg("lb_t") + '</h2><div class="gl" style="padding:16px 18px;display:grid;gap:10px"><div class="lang" role="group">' +
+    const md = done.filter(e => G.mine[e.id]), okc = md.filter(e => G.mine[e.id] === e.result).length;
+    let streak = 0; for (const e of md) { if (G.mine[e.id] === e.result) streak++; else break; }
+    let best = 0, run = 0; md.slice().reverse().forEach(e => { if (G.mine[e.id] === e.result) { run++; if (run > best) best = run; } else run = 0; });
+    const lv = lvlOf(okc), nx = LVL_AT[lv + 1];
+    const tile = (k, v) => '<div class="gtile"><div class="gv">' + v + '</div><div class="gk">' + tg(k) + '</div></div>';
+    h += '<div class="gl gstats"><div class="gtop"><div><div class="eyebrow" style="margin:0 0 4px">' + tg("lvl_t") + '</div><div class="glvl">' + tg("lvls")[lv] + '</div></div><span class="gmedal" aria-hidden="true">' + LVL_ICON[lv] + '</span></div>' +
+      '<div class="gtiles">' + tile("ok", okc + " / " + md.length) + tile("acc", md.length ? Math.round(okc / md.length * 100) + "%" : "—") + tile("streak", streak) + tile("best", best) + '</div>' +
+      '<div><div class="meter"><b style="width:' + (nx ? Math.min(100, Math.round((okc - LVL_AT[lv]) / (nx - LVL_AT[lv]) * 100)) : 100) + '%;background:linear-gradient(90deg,var(--gold-1),var(--gold-2))"></b></div><p class="hint" style="margin-top:6px">' + (nx ? tg("next_lvl").replace("{n}", nx - okc) : tg("max_lvl")) + '</p></div></div>';
+  } else h += '<p class="notice">' + tg("login") + ' <a href="#auth" id="g-login">→</a></p>';
+  h += '<h2 class="gh">' + tg("next_t") + '</h2>';
+  h += open.length ? open.map((e, i) => {
+    const my = G.mine[e.id], s = G.stats[e.id] || { up: 0, down: 0 }, tot = s.up + s.down, pu = tot ? Math.round(s.up / tot * 100) : 0, ms = gTime(e) - now;
+    const shareUrl = "https://t.me/share/url?url=" + encodeURIComponent(location.origin + location.pathname + "#game") + "&text=" + encodeURIComponent(my ? tg("share_t").replace("{t}", e.title).replace("{p}", tg(my)) : "");
+    return '<div class="gl gev' + (i === 0 ? ' feat' : '') + '"><div class="row">' + pill(e.kind) + (ms < 3600000 ? '<span class="pill pending">' + tg("soon_close") + '</span>' : '<span class="hint">' + when(e) + '</span>') + '</div>' +
+      '<h3>' + esc(e.title) + '</h3><p class="gq">' + tg("pick_h") + '</p>' +
+      '<div class="cdown" data-cd="' + gTime(e) + '">' + cdText(ms) + '</div>' +
+      '<div class="gpick">' + ["up", "down"].map(v => '<button class="gbtn ' + v + (my === v ? ' on' : '') + '" data-pick="' + v + '" data-ev="' + e.id + '" aria-pressed="' + (my === v) + '"><span class="ga" aria-hidden="true">' + (v === "up" ? "▲" : "▼") + '</span>' + tg(v) + '</button>').join("") + '</div>' +
+      (my ? '<div class="gsplit"><div class="split"><b style="width:' + pu + '%"></b></div><div class="row"><span class="hint res-up">▲ ' + pu + '%</span><span class="hint">' + tg("crowd_t") + ' · ' + tot + '</span><span class="hint res-down">▼ ' + (100 - pu) + '%</span></div></div>' +
+        '<div class="cta"><a class="btn ghost sm" target="_blank" rel="noopener noreferrer" href="' + shareUrl + '">↗ ' + tg("share") + '</a></div>' : '<p class="hint">' + tg("ch_h") + '</p>') + '</div>';
+  }).join("") : '<div class="gl gempty"><span class="gmedal" aria-hidden="true">⏳</span><p>' + tg("none") + '</p></div>';
+  if (wait.length) h += '<h2 class="gh">' + tg("wait_t") + '</h2>' + wait.map(e => '<div class="gl gwait"><div class="row"><span>' + pill(e.kind) + ' ' + esc(e.title) + '</span><span class="hint">' + (G.mine[e.id] ? tg("you") + ': ' + arrow(G.mine[e.id]) : tg("pending")) + '</span></div></div>').join("");
+  if (done.length) h += '<h2 class="gh">' + tg("hist_t") + '</h2><div class="gl" style="padding:6px 18px">' + done.slice(0, 8).map(e => '<div class="row ghist"><span>' + pill(e.kind) + ' ' + esc(e.title) + '</span><span><span class="res-' + e.result + '">' + (e.result === "up" ? "▲" : "▼") + '</span> ' + mark(G.mine[e.id], e.result) + '</span></div>').join("") + '</div>';
+  const lb = G.lb[G.tab] || [], medal = ["🥇", "🥈", "🥉"], pct = r => Math.round(Number(r.correct) / Number(r.total) * 100);
+  h += '<h2 class="gh">' + tg("lb_t") + '</h2><div class="gl" style="padding:16px 18px;display:grid;gap:14px"><div class="lang" role="group" style="justify-self:start">' +
     ["month", "all"].map(k => '<button data-tab="' + k + '" aria-pressed="' + (G.tab === k) + '">' + tg("lb_" + k) + '</button>').join("") + '</div>' +
-    (lb.length ? lb.map((r, i) => '<div class="row"><span><span class="num">' + (i + 1) + '.</span> ' + esc(r.name) + '</span><span class="num">' + Number(r.correct) + ' / ' + Number(r.total) + ' <span class="hint">(' + Math.round(Number(r.correct) / Number(r.total) * 100) + '%)</span></span></div>').join("") : '<p class="hint">' + tg("lb_empty") + '</p>') +
-    '<p class="hint">' + tg("prize") + '</p></div>';
+    (lb.length ? '<div class="podium">' + lb.slice(0, 3).map((r, i) => '<div class="pod p' + (i + 1) + (r.is_me ? ' me' : '') + '"><div class="pm" aria-hidden="true">' + medal[i] + '</div><div class="pn">' + esc(r.name) + '</div><div class="ps">' + Number(r.correct) + ' / ' + Number(r.total) + '</div><div class="hint">' + pct(r) + '%</div></div>').join("") + '</div>' +
+      lb.slice(3).map((r, i) => '<div class="row lrow' + (r.is_me ? ' me' : '') + '"><span><span class="num">' + (i + 4) + '.</span> ' + esc(r.name) + (r.is_me ? ' <span class="pill acc">' + tg("me") + '</span>' : '') + '</span><span class="num">' + Number(r.correct) + ' / ' + Number(r.total) + ' <span class="hint">(' + pct(r) + '%)</span></span></div>').join("")
+      : '<p class="hint">' + tg("lb_empty") + '</p>') + '</div>';
+  h += '<div class="gl gprize"><span class="gmedal" aria-hidden="true">🎁</span><div><div class="eyebrow" style="margin:0 0 6px">' + tg("prize_t") + '</div><p>' + tg("prize") + '</p></div></div>';
+  h += '<details class="gl" style="padding:16px 20px"><summary>' + tg("rules_t") + '</summary><ol class="why" style="margin-top:10px">' + tg("rules").map(x => '<li>' + x + '</li>').join("") + '</ol></details>';
   if (G.msg) h += '<p class="err" role="alert">' + esc(G.msg) + '</p>';
   if (isAdmin()) {
     h += '<div class="gl" style="padding:18px 20px;display:grid;gap:12px"><h3>' + tg("adm_t") + '</h3>' +
@@ -1585,7 +1643,9 @@ function bindGame() {
   draw();
   loadGame().then(draw);
   newsTimer = setInterval(() => {
-    document.querySelectorAll("[data-cd]").forEach(el => { const ms = +el.dataset.cd - Date.now(); if (ms <= 0) { clearInterval(newsTimer); newsTimer = null; loadGame().then(draw); } else el.textContent = cdText(ms); });
+    let expired = false;
+    document.querySelectorAll("[data-cd]").forEach(el => { const ms = +el.dataset.cd - Date.now(); if (ms <= 0) expired = true; else el.textContent = cdText(ms); });
+    if (expired) { draw(); loadGame().then(draw); }
   }, 1000);
 }
 
